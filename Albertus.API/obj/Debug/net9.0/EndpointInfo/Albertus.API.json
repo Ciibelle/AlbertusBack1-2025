@@ -79,6 +79,18 @@
         }
       }
     },
+    "/api/Usuario/perfil": {
+      "get": {
+        "tags": [
+          "Usuario"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/WeatherForecast": {
       "get": {
         "tags": [
@@ -147,6 +159,10 @@
             "nullable": true
           },
           "senha": {
+            "type": "string",
+            "nullable": true
+          },
+          "confsenha": {
             "type": "string",
             "nullable": true
           }

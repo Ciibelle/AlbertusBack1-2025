@@ -15,3 +15,4 @@ C:\PI_D\Albertus\Albertus.Infrastructure\obj\Debug\net9.0\refint\Albertus.Infras
 C:\PI_D\Albertus\Albertus.Infrastructure\obj\Debug\net9.0\Albertus.Infrastructure.pdb
 C:\PI_D\Albertus\Albertus.Infrastructure\obj\Debug\net9.0\Albertus.Infrastructure.genruntimeconfig.cache
 C:\PI_D\Albertus\Albertus.Infrastructure\obj\Debug\net9.0\ref\Albertus.Infrastructure.dll
+C:\PI_D\Albertus\Albertus.Infrastructure\obj\Debug\net9.0\Albertus.Infrastructure.sourcelink.json

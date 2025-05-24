@@ -12,3 +12,4 @@ C:\PI_D\Albertus\Albertus.Domain\obj\Debug\net9.0\refint\Albertus.Domain.dll
 C:\PI_D\Albertus\Albertus.Domain\obj\Debug\net9.0\Albertus.Domain.pdb
 C:\PI_D\Albertus\Albertus.Domain\obj\Debug\net9.0\Albertus.Domain.genruntimeconfig.cache
 C:\PI_D\Albertus\Albertus.Domain\obj\Debug\net9.0\ref\Albertus.Domain.dll
+C:\PI_D\Albertus\Albertus.Domain\obj\Debug\net9.0\Albertus.Domain.sourcelink.json

@@ -1,134 +1,95 @@
-﻿//using System;
-//using System.Collections.Generic;
-//using System.Linq;
-//using System.Text;
-//using System.Threading.Tasks;
-//using BCrypt.Net;
-//using Albertus.Domain.DTOs;
-//using Albertus.Domain.Interfaces;
-//using Albertus.Domain.Models;
-//using Microsoft.Extensions.Configuration;
-//using Microsoft.IdentityModel.Tokens;
-//using System.IdentityModel.Tokens.Jwt;
-//using System.Security.Claims;
-
-//namespace Albertus.Domain.Services
-//{
-//    public class UsuarioService : IUsuarioService
-//    {
-//        private readonly IUsuarioRepository _usuarioRepository;
-//        private readonly IConfiguration _configuration;
-
-//        public UsuarioService(IUsuarioRepository usuarioRepository, IConfiguration configuration)
-//        {
-//            _usuarioRepository = usuarioRepository;
-//            _configuration = configuration;
-//        }
-
-//        public async Task<bool> RegistrarUsuarioAsync(UsuarioRegisterDTO usuarioRegisterDTO)
-//        {
-//            var usuarioExistente = await _usuarioRepository.BuscarPorEmailAsync(usuarioRegisterDTO.email);
-//            if (usuarioExistente != null)
-//                return false; // Já existe usuário com esse email
-
-//            var senhaHash = BCrypt.Net.BCrypt.HashPassword(usuarioRegisterDTO.senha);
-
-//            var novoUsuario = new Usuario
-//            {
-//                Id = Guid.NewGuid(),
-//                nome = usuarioRegisterDTO.nome,
-//                email = usuarioRegisterDTO.email,
-//                senhaHash = senhaHash
-//            };
-
-//            await _usuarioRepository.AdicionarAsync(novoUsuario);
-//            return true;
-//        }
-
-//        public async Task<string> LoginUsuarioAsync(UsuarioLoginDTO usuarioLoginDTO)
-//        {
-//            var usuario = await _usuarioRepository.BuscarPorEmailAsync(usuarioLoginDTO.email);
-//            if (usuario == null)
-//                return null;
-
-//            var senhaValida = BCrypt.Net.BCrypt.Verify(usuarioLoginDTO.senha, usuario.senhaHash);
-//            if (!senhaValida)
-//                return null;
-
-//            // Gerarando Token JWT
-//            var tokenHandler = new JwtSecurityTokenHandler();
-
-
-//            var tokenDescriptor = new SecurityTokenDescriptor
-//            {
-//                Subject = new ClaimsIdentity(new[]
-//                {
-//                new Claim(ClaimTypes.NameIdentifier, usuario.Id.ToString()),
-//                new Claim(ClaimTypes.Email, usuario.email)
-//            }),
-//                Expires = DateTime.UtcNow.AddHours(3),
-//                SigningCredentials = new SigningCredentials(
-//                    new SymmetricSecurityKey(key),
-//                    SecurityAlgorithms.HmacSha256Signature
-//                )
-//            };
-
-//            var token = tokenHandler.CreateToken(tokenDescriptor);
-//            return tokenHandler.WriteToken(token);
-//        }
-//    }
-//}
-
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using BCrypt.Net;
-using Albertus.Domain.DTOs;
-using Albertus.Domain.Interfaces;
-using Albertus.Domain.Models;
+﻿using Albertus.Domain.DTOs;                    // Importa os DTOs de entrada de dados
+using Albertus.Domain.Interfaces;              // Importa a interface de serviço
+using Albertus.Domain.Models;                  // Importa o modelo de domínio Usuario
+using Microsoft.Extensions.Configuration;      // Para acessar configurações da aplicação (appsettings.json)
+using Microsoft.IdentityModel.Tokens;          // Para manipular tokens de segurança
+using System.IdentityModel.Tokens.Jwt;         // Para gerar tokens JWT
+using System.Security.Claims;                  // Para definir as claims do JWT
+using System.Text;                             // Para converter string para bytes (encoding)
 
 namespace Albertus.Domain.Services
 {
+    // Implementação da interface IUsuarioService
     public class UsuarioService : IUsuarioService
     {
+        // Injeção de dependência dos repositórios e das configurações
         private readonly IUsuarioRepository _usuarioRepository;
+        private readonly IConfiguration _configuration;
 
-        public UsuarioService(IUsuarioRepository usuarioRepository)
+        // Construtor da classe
+        public UsuarioService(IUsuarioRepository usuarioRepository, IConfiguration configuration)
         {
             _usuarioRepository = usuarioRepository;
+            _configuration = configuration;
         }
 
+        // Método para registrar um novo usuário
         public async Task<bool> RegistrarUsuarioAsync(UsuarioRegisterDTO usuarioRegisterDTO)
         {
+            // Verifica se o email já está cadastrado
             var usuarioExistente = await _usuarioRepository.BuscarPorEmailAsync(usuarioRegisterDTO.email);
             if (usuarioExistente != null)
                 return false; // Já existe usuário com esse email
 
-            var novoUsuario = new Usuario(
-                Guid.NewGuid(),
-                usuarioRegisterDTO.nome,
-                usuarioRegisterDTO.email,
+            // Gera o hash da senha para não armazenar a senha em texto puro
+            var senhaHash = BCrypt.Net.BCrypt.HashPassword(usuarioRegisterDTO.senha);
 
-                BCrypt.Net.BCrypt.HashPassword(usuarioRegisterDTO.senha) // Criptografar Senha!
-            );
+            // Cria uma nova instância do usuário
+            var novoUsuario = new Usuario
+            {
+                Id = Guid.NewGuid(),                  // Gera um ID único
+                nome = usuarioRegisterDTO.nome,
+                email = usuarioRegisterDTO.email,
+                senhaHash = senhaHash
+            };
 
+            // Adiciona o novo usuário ao repositório (banco de dados)
             await _usuarioRepository.AdicionarAsync(novoUsuario);
             return true;
         }
 
+        // Método para login do usuário
         public async Task<string> LoginUsuarioAsync(UsuarioLoginDTO usuarioLoginDTO)
         {
+            // Busca o usuário pelo email
             var usuario = await _usuarioRepository.BuscarPorEmailAsync(usuarioLoginDTO.email);
             if (usuario == null)
-                return null;
+                return null; // Usuário não encontrado
 
+            // Verifica se a senha informada é válida
             var senhaValida = BCrypt.Net.BCrypt.Verify(usuarioLoginDTO.senha, usuario.senhaHash);
             if (!senhaValida)
-                return null;
+                return null; // Senha incorreta
 
-            return "Usuário Logado com Sucesso!";
+            // Geração do token JWT
+            var tokenHandler = new JwtSecurityTokenHandler();
+            var key = Encoding.ASCII.GetBytes(_configuration["Jwt:Key"]); // Pega a chave secreta do appsettings.json
+
+            // Define as informações (claims) que estarão no token
+            var tokenDescriptor = new SecurityTokenDescriptor
+            {
+                Subject = new ClaimsIdentity(new[]
+                {
+                    new Claim(ClaimTypes.NameIdentifier, usuario.Id.ToString()), // ID do usuário
+                    new Claim(ClaimTypes.Email, usuario.email),                  // Email do usuário
+                    new Claim("name", usuario.nome)                              // Nome do usuário
+                }),
+                Expires = DateTime.UtcNow.AddHours(3),      // Tempo de expiração do token
+                SigningCredentials = new SigningCredentials(
+                    new SymmetricSecurityKey(key),          // Chave de assinatura
+                    SecurityAlgorithms.HmacSha256Signature  // Algoritmo de criptografia
+                )
+            };
+
+            // Cria o token com base na configuração
+            var token = tokenHandler.CreateToken(tokenDescriptor);
+            return tokenHandler.WriteToken(token); // Retorna o token como string
+        }
+
+        // Método para buscar usuário por email
+        public async Task<Usuario?> ObterUsuarioPorEmailAsync(string email)
+        {
+            return await _usuarioRepository.BuscarPorEmailAsync(email);
         }
     }
 }

@@ -161,3 +161,4 @@ C:\PI_D\Albertus\Albertus.API\bin\Debug\net9.0\Swashbuckle.AspNetCore.Swagger.dl
 C:\PI_D\Albertus\Albertus.API\bin\Debug\net9.0\Swashbuckle.AspNetCore.SwaggerGen.dll
 C:\PI_D\Albertus\Albertus.API\bin\Debug\net9.0\Swashbuckle.AspNetCore.SwaggerUI.dll
 C:\PI_D\Albertus\Albertus.API\bin\Debug\net9.0\BCrypt.Net-Next.dll
+C:\PI_D\Albertus\Albertus.API\obj\Debug\net9.0\Albertus.API.sourcelink.json

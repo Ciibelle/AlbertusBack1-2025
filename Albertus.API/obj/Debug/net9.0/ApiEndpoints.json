@@ -27,6 +27,16 @@
   },
   {
     "ContainingType": "Albertus.API.Controllers.UsuarioController",
+    "Method": "GetPerfil",
+    "RelativePath": "api/Usuario/perfil",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Albertus.API.Controllers.UsuarioController",
     "Method": "Registrar",
     "RelativePath": "api/Usuario/registrar",
     "HttpMethod": "POST",
