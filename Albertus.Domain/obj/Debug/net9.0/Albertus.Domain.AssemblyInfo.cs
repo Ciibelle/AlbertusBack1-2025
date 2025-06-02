@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Albertus.Domain")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bc4530b2ce6a9caa082c87a4e61f4fe5c60a0abc")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+45858ed6bdab29d986cb60443e6120831e68a519")]
 [assembly: System.Reflection.AssemblyProductAttribute("Albertus.Domain")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Albertus.Domain")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

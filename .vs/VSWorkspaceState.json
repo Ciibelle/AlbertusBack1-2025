@@ -1,4 +1,14 @@
 {
-  "ExpandedNodes": [],
+  "ExpandedNodes": [
+    "",
+    "\\Application",
+    "\\Application\\src",
+    "\\Application\\src\\app",
+    "\\Application\\src\\app\\pages",
+    "\\Application\\src\\app\\pages\\cliente",
+    "\\Application\\src\\app\\pages\\cliente\\informacoes-cliente",
+    "\\Application\\src\\app\\pages\\cliente\\tabela-cliente"
+  ],
+  "SelectedNode": "\\Application\\src\\app\\app.routes.ts",
   "PreviewInSolutionExplorer": false
 }
