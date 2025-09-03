@@ -13,25 +13,32 @@ namespace Albertus.Domain.Models
         // Construtor padrão sem parâmetros (necessário para algumas operações do Entity Framework - útil para serialização e frameworks)
         public Usuario() { }
 
-        // Propriedade que representa o identificador único do usuário (chave primária)
-        public Guid Id { get; set; }
-
-        // Propriedade que armazena o nome do usuário
-        public string nome { get; set; }
-
-        // Propriedade que armazena o email do usuário
-        public string email { get; set; }
-
-        // Propriedade que armazena o hash da senha (e não a senha em texto puro, por segurança)
-        public string senhaHash { get; set; }
-
-        // Construtor que permite inicializar todas as propriedades no momento da criação do objeto
-        public Usuario(Guid id, string nome, string email, string senhaHash)
+        public Usuario(Guid id, string nome, string email, string senhaHash, PerfilUsuario perfil, bool senhaProvisoria = false)
         {
             Id = id;
             this.nome = nome;
             this.email = email;
             this.senhaHash = senhaHash;
+            this.perfil = perfil;
+            this.ativo = true;
+            this.senhaProvisoria = senhaProvisoria;
         }
+
+        public Guid Id { get; set; }
+        public string nome { get; set; }
+        public string email { get; set; }
+        public string senhaHash { get; set; }
+
+        // Enum com os perfis permitidos (Admin, Colaborador, etc.)
+        public PerfilUsuario perfil { get; set; }
+        public bool ativo { get; set; } = true;
+        public bool senhaProvisoria { get; set; } = true;
+    }
+
+    // Enum para tipos de perfil
+    public enum PerfilUsuario
+    {
+        Admin = 1,
+        Colaborador = 2
     }
 }

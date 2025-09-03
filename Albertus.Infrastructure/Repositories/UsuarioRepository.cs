@@ -46,5 +46,12 @@ namespace Albertus.Infrastructure.Repositories
         {
             return await _context.Usuario.AnyAsync(u => u.email == email);
         }
+        ///////////////
+        public async Task AtualizarUsuarioAsync(Usuario usuario)
+        {
+            _context.Usuario.Update(usuario);
+            await _context.SaveChangesAsync();
+        }
+        ///////////////
     }
 }

@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\PI_D\\Albertus\\Albertus.Domain\\Albertus.Domain.csproj": {}
+    "C:\\PI_NEW\\Albertus\\Albertus.Domain\\Albertus.Domain.csproj": {}
   },
   "projects": {
-    "C:\\PI_D\\Albertus\\Albertus.Domain\\Albertus.Domain.csproj": {
+    "C:\\PI_NEW\\Albertus\\Albertus.Domain\\Albertus.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\PI_D\\Albertus\\Albertus.Domain\\Albertus.Domain.csproj",
+        "projectUniqueName": "C:\\PI_NEW\\Albertus\\Albertus.Domain\\Albertus.Domain.csproj",
         "projectName": "Albertus.Domain",
-        "projectPath": "C:\\PI_D\\Albertus\\Albertus.Domain\\Albertus.Domain.csproj",
+        "projectPath": "C:\\PI_NEW\\Albertus\\Albertus.Domain\\Albertus.Domain.csproj",
         "packagesPath": "C:\\Users\\Ana Carolina\\.nuget\\packages\\",
-        "outputPath": "C:\\PI_D\\Albertus\\Albertus.Domain\\obj\\",
+        "outputPath": "C:\\PI_NEW\\Albertus\\Albertus.Domain\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -54,6 +54,10 @@
             "BCrypt.Net-Next": {
               "target": "Package",
               "version": "[4.0.3, )"
+            },
+            "Microsoft.AspNetCore.Http": {
+              "target": "Package",
+              "version": "[2.3.0, )"
             },
             "Microsoft.EntityFrameworkCore": {
               "target": "Package",

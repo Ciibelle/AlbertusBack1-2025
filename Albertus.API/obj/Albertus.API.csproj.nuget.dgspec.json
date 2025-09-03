@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\PI_D\\Albertus\\Albertus.API\\Albertus.API.csproj": {}
+    "C:\\PI_NEW\\Albertus\\Albertus.API\\Albertus.API.csproj": {}
   },
   "projects": {
-    "C:\\PI_D\\Albertus\\Albertus.API\\Albertus.API.csproj": {
+    "C:\\PI_NEW\\Albertus\\Albertus.API\\Albertus.API.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\PI_D\\Albertus\\Albertus.API\\Albertus.API.csproj",
+        "projectUniqueName": "C:\\PI_NEW\\Albertus\\Albertus.API\\Albertus.API.csproj",
         "projectName": "Albertus.API",
-        "projectPath": "C:\\PI_D\\Albertus\\Albertus.API\\Albertus.API.csproj",
+        "projectPath": "C:\\PI_NEW\\Albertus\\Albertus.API\\Albertus.API.csproj",
         "packagesPath": "C:\\Users\\Ana Carolina\\.nuget\\packages\\",
-        "outputPath": "C:\\PI_D\\Albertus\\Albertus.API\\obj\\",
+        "outputPath": "C:\\PI_NEW\\Albertus\\Albertus.API\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -33,11 +33,11 @@
           "net9.0": {
             "targetAlias": "net9.0",
             "projectReferences": {
-              "C:\\PI_D\\Albertus\\Albertus.Domain\\Albertus.Domain.csproj": {
-                "projectPath": "C:\\PI_D\\Albertus\\Albertus.Domain\\Albertus.Domain.csproj"
+              "C:\\PI_NEW\\Albertus\\Albertus.Domain\\Albertus.Domain.csproj": {
+                "projectPath": "C:\\PI_NEW\\Albertus\\Albertus.Domain\\Albertus.Domain.csproj"
               },
-              "C:\\PI_D\\Albertus\\Albertus.Infrastructure\\Albertus.Infrastructure.csproj": {
-                "projectPath": "C:\\PI_D\\Albertus\\Albertus.Infrastructure\\Albertus.Infrastructure.csproj"
+              "C:\\PI_NEW\\Albertus\\Albertus.Infrastructure\\Albertus.Infrastructure.csproj": {
+                "projectPath": "C:\\PI_NEW\\Albertus\\Albertus.Infrastructure\\Albertus.Infrastructure.csproj"
               }
             }
           }
@@ -58,6 +58,10 @@
         "net9.0": {
           "targetAlias": "net9.0",
           "dependencies": {
+            "Azure.Storage.Blobs": {
+              "target": "Package",
+              "version": "[12.25.0, )"
+            },
             "Microsoft.AspNetCore.OpenApi": {
               "target": "Package",
               "version": "[9.0.4, )"
@@ -114,14 +118,14 @@
         }
       }
     },
-    "C:\\PI_D\\Albertus\\Albertus.Domain\\Albertus.Domain.csproj": {
+    "C:\\PI_NEW\\Albertus\\Albertus.Domain\\Albertus.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\PI_D\\Albertus\\Albertus.Domain\\Albertus.Domain.csproj",
+        "projectUniqueName": "C:\\PI_NEW\\Albertus\\Albertus.Domain\\Albertus.Domain.csproj",
         "projectName": "Albertus.Domain",
-        "projectPath": "C:\\PI_D\\Albertus\\Albertus.Domain\\Albertus.Domain.csproj",
+        "projectPath": "C:\\PI_NEW\\Albertus\\Albertus.Domain\\Albertus.Domain.csproj",
         "packagesPath": "C:\\Users\\Ana Carolina\\.nuget\\packages\\",
-        "outputPath": "C:\\PI_D\\Albertus\\Albertus.Domain\\obj\\",
+        "outputPath": "C:\\PI_NEW\\Albertus\\Albertus.Domain\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -165,6 +169,10 @@
               "target": "Package",
               "version": "[4.0.3, )"
             },
+            "Microsoft.AspNetCore.Http": {
+              "target": "Package",
+              "version": "[2.3.0, )"
+            },
             "Microsoft.EntityFrameworkCore": {
               "target": "Package",
               "version": "[9.0.0, )"
@@ -206,14 +214,14 @@
         }
       }
     },
-    "C:\\PI_D\\Albertus\\Albertus.Infrastructure\\Albertus.Infrastructure.csproj": {
+    "C:\\PI_NEW\\Albertus\\Albertus.Infrastructure\\Albertus.Infrastructure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\PI_D\\Albertus\\Albertus.Infrastructure\\Albertus.Infrastructure.csproj",
+        "projectUniqueName": "C:\\PI_NEW\\Albertus\\Albertus.Infrastructure\\Albertus.Infrastructure.csproj",
         "projectName": "Albertus.Infrastructure",
-        "projectPath": "C:\\PI_D\\Albertus\\Albertus.Infrastructure\\Albertus.Infrastructure.csproj",
+        "projectPath": "C:\\PI_NEW\\Albertus\\Albertus.Infrastructure\\Albertus.Infrastructure.csproj",
         "packagesPath": "C:\\Users\\Ana Carolina\\.nuget\\packages\\",
-        "outputPath": "C:\\PI_D\\Albertus\\Albertus.Infrastructure\\obj\\",
+        "outputPath": "C:\\PI_NEW\\Albertus\\Albertus.Infrastructure\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -235,8 +243,8 @@
           "net9.0": {
             "targetAlias": "net9.0",
             "projectReferences": {
-              "C:\\PI_D\\Albertus\\Albertus.Domain\\Albertus.Domain.csproj": {
-                "projectPath": "C:\\PI_D\\Albertus\\Albertus.Domain\\Albertus.Domain.csproj"
+              "C:\\PI_NEW\\Albertus\\Albertus.Domain\\Albertus.Domain.csproj": {
+                "projectPath": "C:\\PI_NEW\\Albertus\\Albertus.Domain\\Albertus.Domain.csproj"
               }
             }
           }
@@ -257,6 +265,14 @@
         "net9.0": {
           "targetAlias": "net9.0",
           "dependencies": {
+            "Azure.Storage.Blobs": {
+              "target": "Package",
+              "version": "[12.25.0, )"
+            },
+            "Microsoft.AspNetCore.Http": {
+              "target": "Package",
+              "version": "[2.3.0, )"
+            },
             "Microsoft.EntityFrameworkCore": {
               "target": "Package",
               "version": "[9.0.0, )"

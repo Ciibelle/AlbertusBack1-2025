@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Albertus.Infrastructure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bc4530b2ce6a9caa082c87a4e61f4fe5c60a0abc")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e35229c9955f8dbcc0bdeb07c19593595ba63b08")]
 [assembly: System.Reflection.AssemblyProductAttribute("Albertus.Infrastructure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Albertus.Infrastructure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

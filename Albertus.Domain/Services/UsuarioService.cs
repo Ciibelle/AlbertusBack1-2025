@@ -49,7 +49,7 @@ namespace Albertus.Domain.Services
         }
 
         // Método para login do usuário
-        public async Task<string> LoginUsuarioAsync(UsuarioLoginDTO usuarioLoginDTO)
+        public async Task<LoginResponseDTO> LoginUsuarioAsync(UsuarioLoginDTO usuarioLoginDTO)
         {
             // Busca o usuário pelo email
             var usuario = await _usuarioRepository.BuscarPorEmailAsync(usuarioLoginDTO.email);
@@ -60,6 +60,9 @@ namespace Albertus.Domain.Services
             var senhaValida = BCrypt.Net.BCrypt.Verify(usuarioLoginDTO.senha, usuario.senhaHash);
             if (!senhaValida)
                 return null; // Senha incorreta
+
+            // Verifica se é admin com credenciais provisórias
+            bool isAdminProvisorio = usuario.email == "admin@admin.com" && usuarioLoginDTO.senha == "Admin@123";
 
             // Geração do token JWT
             var tokenHandler = new JwtSecurityTokenHandler();
@@ -72,7 +75,8 @@ namespace Albertus.Domain.Services
                 {
                     new Claim(ClaimTypes.NameIdentifier, usuario.Id.ToString()), // ID do usuário
                     new Claim(ClaimTypes.Email, usuario.email),                  // Email do usuário
-                    new Claim("name", usuario.nome)                              // Nome do usuário
+                    new Claim("name", usuario.nome),                             // Nome do usuário
+                    new Claim(ClaimTypes.Role, usuario.perfil.ToString())
                 }),
                 Expires = DateTime.UtcNow.AddHours(3),      // Tempo de expiração do token
                 SigningCredentials = new SigningCredentials(
@@ -81,9 +85,14 @@ namespace Albertus.Domain.Services
                 )
             };
 
-            // Cria o token com base na configuração
             var token = tokenHandler.CreateToken(tokenDescriptor);
-            return tokenHandler.WriteToken(token); // Retorna o token como string
+            string tokenString = tokenHandler.WriteToken(token);
+
+            return new LoginResponseDTO
+            {
+                Token = tokenString,
+                CredencialProvisoriaADM = isAdminProvisorio
+            };
         }
 
         // Método para buscar usuário por email
@@ -91,5 +100,54 @@ namespace Albertus.Domain.Services
         {
             return await _usuarioRepository.BuscarPorEmailAsync(email);
         }
+
+        public async Task<Usuario?> ObterUsuarioPorIdAsync(Guid id)
+        {
+            return await _usuarioRepository.BuscarPorIdAsync(id);
+        }
+
+        public string GerarToken(Usuario usuario)
+        {
+            var tokenHandler = new JwtSecurityTokenHandler();
+            var key = Encoding.ASCII.GetBytes(_configuration["Jwt:Key"]);
+
+            var tokenDescriptor = new SecurityTokenDescriptor
+            {
+                Subject = new ClaimsIdentity(new[]
+                {
+            new Claim(ClaimTypes.NameIdentifier, usuario.Id.ToString()),
+            new Claim(ClaimTypes.Email, usuario.email),
+            new Claim("name", usuario.nome),
+            new Claim(ClaimTypes.Role, usuario.perfil.ToString())
+        }),
+                Expires = DateTime.UtcNow.AddHours(3),
+                SigningCredentials = new SigningCredentials(
+                    new SymmetricSecurityKey(key),
+                    SecurityAlgorithms.HmacSha256Signature
+                )
+            };
+
+            var token = tokenHandler.CreateToken(tokenDescriptor);
+            return tokenHandler.WriteToken(token);
+        }
+
+        /////////
+        public async Task<bool> AtualizarUsuarioAsync(Guid id, UsuarioUpdateDTO dto)
+        {
+            var usuario = await _usuarioRepository.BuscarPorIdAsync(id);
+            if (usuario == null)
+                return false;
+
+            if (dto.senha != dto.confSenha)
+                return false;
+
+            usuario.nome = dto.nome;
+            usuario.email = dto.email;
+            usuario.senhaHash = BCrypt.Net.BCrypt.HashPassword(dto.senha);
+
+            await _usuarioRepository.AtualizarUsuarioAsync(usuario);
+            return true;
+        }
+        //////////
     }
 }

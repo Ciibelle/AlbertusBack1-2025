@@ -22,5 +22,7 @@ namespace Albertus.Domain.Interfaces
 
         Task<bool> UsuarioExisteAsync(string email);
         // Método assíncrono para verificar se já existe um usuário com o mesmo email (evita duplicações)
+
+        Task AtualizarUsuarioAsync(Usuario usuario);
     }
 }
