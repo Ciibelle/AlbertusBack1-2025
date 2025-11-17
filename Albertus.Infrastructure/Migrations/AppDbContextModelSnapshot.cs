@@ -22,6 +22,23 @@ namespace Albertus.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Albertus.Domain.Models.Categoria", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Categoria");
+                });
+
             modelBuilder.Entity("Albertus.Domain.Models.Cliente", b =>
                 {
                     b.Property<int>("Id")
@@ -37,6 +54,9 @@ namespace Albertus.Infrastructure.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("CEP")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("CNPJ")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("CPF")
@@ -62,6 +82,68 @@ namespace Albertus.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Cliente");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Ativo = true,
+                            Nome = "Não Informado",
+                            Telefone = "(00) 00000-0000"
+                        });
+                });
+
+            modelBuilder.Entity("Albertus.Domain.Models.Compra", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("DataCompra")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("FornecedorId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("ValorTotal")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FornecedorId");
+
+                    b.ToTable("Compra");
+                });
+
+            modelBuilder.Entity("Albertus.Domain.Models.CompraProduto", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CompraId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ProdutoId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Quantidade")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("ValorUnitario")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CompraId");
+
+                    b.HasIndex("ProdutoId");
+
+                    b.ToTable("CompraProduto");
                 });
 
             modelBuilder.Entity("Albertus.Domain.Models.Fornecedor", b =>
@@ -82,6 +164,7 @@ namespace Albertus.Infrastructure.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("CNPJ")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Cidade")
@@ -116,6 +199,23 @@ namespace Albertus.Infrastructure.Migrations
                     b.ToTable("Fornecedor");
                 });
 
+            modelBuilder.Entity("Albertus.Domain.Models.Marca", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Marca");
+                });
+
             modelBuilder.Entity("Albertus.Domain.Models.Produto", b =>
                 {
                     b.Property<int>("Id")
@@ -127,8 +227,8 @@ namespace Albertus.Infrastructure.Migrations
                     b.Property<bool>("Ativo")
                         .HasColumnType("bit");
 
-                    b.Property<string>("Categoria")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int?>("CategoriaId")
+                        .HasColumnType("int");
 
                     b.Property<string>("Descricao")
                         .HasColumnType("nvarchar(max)");
@@ -159,6 +259,8 @@ namespace Albertus.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CategoriaId");
+
                     b.HasIndex("FornecedorId");
 
                     b.ToTable("Produto");
@@ -170,33 +272,145 @@ namespace Albertus.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<bool>("ativo")
+                    b.Property<bool>("Ativo")
                         .HasColumnType("bit");
 
-                    b.Property<string>("email")
+                    b.Property<DateTime?>("BloqueadoAte")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("DadosConfirmados")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Email")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("nome")
+                    b.Property<string>("Nome")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("perfil")
+                    b.Property<int>("Perfil")
                         .HasColumnType("int");
 
-                    b.Property<string>("senhaHash")
+                    b.Property<string>("SenhaHash")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("SenhaProvisoria")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("TentativasLogin")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("Verificar")
+                        .HasColumnType("bit");
 
                     b.HasKey("Id");
 
                     b.ToTable("Usuario");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("d2a3f0e4-8f32-4c9a-a4f8-cc4e2f47b8b1"),
+                            Ativo = true,
+                            DadosConfirmados = false,
+                            Email = "adminM@adminM.com",
+                            Nome = "Administrador Master",
+                            Perfil = 1,
+                            SenhaHash = "$2a$11$JlwOG2..MkbWKkJNg5iM1OxsNKTD1gtAWqWoi5De7P2SewpNj/tHG",
+                            SenhaProvisoria = true,
+                            TentativasLogin = 0,
+                            Verificar = false
+                        });
                 });
 
-            modelBuilder.Entity("Albertus.Domain.Models.Produto", b =>
+            modelBuilder.Entity("Albertus.Domain.Models.Venda", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("ClienteId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("DataVenda")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("FoiPaga")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("FormaPagamento")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsRecebimento")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("ValorTotal")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClienteId");
+
+                    b.ToTable("Venda");
+                });
+
+            modelBuilder.Entity("Albertus.Domain.Models.VendaProduto", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ProdutoId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Quantidade")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("ValorUnitario")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("VendaId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProdutoId");
+
+                    b.HasIndex("VendaId");
+
+                    b.ToTable("VendaProduto");
+                });
+
+            modelBuilder.Entity("FornecedorMarca", b =>
+                {
+                    b.Property<int>("FornecedorId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MarcaId")
+                        .HasColumnType("int");
+
+                    b.HasKey("FornecedorId", "MarcaId");
+
+                    b.HasIndex("MarcaId");
+
+                    b.ToTable("FornecedorMarca", (string)null);
+                });
+
+            modelBuilder.Entity("Albertus.Domain.Models.Compra", b =>
                 {
                     b.HasOne("Albertus.Domain.Models.Fornecedor", "Fornecedor")
-                        .WithMany("Produtos")
+                        .WithMany()
                         .HasForeignKey("FornecedorId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -204,9 +418,117 @@ namespace Albertus.Infrastructure.Migrations
                     b.Navigation("Fornecedor");
                 });
 
+            modelBuilder.Entity("Albertus.Domain.Models.CompraProduto", b =>
+                {
+                    b.HasOne("Albertus.Domain.Models.Compra", "Compra")
+                        .WithMany("Itens")
+                        .HasForeignKey("CompraId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Albertus.Domain.Models.Produto", "Produto")
+                        .WithMany("Compras")
+                        .HasForeignKey("ProdutoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Compra");
+
+                    b.Navigation("Produto");
+                });
+
+            modelBuilder.Entity("Albertus.Domain.Models.Produto", b =>
+                {
+                    b.HasOne("Albertus.Domain.Models.Categoria", "Categoria")
+                        .WithMany("Produtos")
+                        .HasForeignKey("CategoriaId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Albertus.Domain.Models.Fornecedor", "Fornecedor")
+                        .WithMany("Produtos")
+                        .HasForeignKey("FornecedorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Categoria");
+
+                    b.Navigation("Fornecedor");
+                });
+
+            modelBuilder.Entity("Albertus.Domain.Models.Venda", b =>
+                {
+                    b.HasOne("Albertus.Domain.Models.Cliente", "Cliente")
+                        .WithMany("Vendas")
+                        .HasForeignKey("ClienteId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Cliente");
+                });
+
+            modelBuilder.Entity("Albertus.Domain.Models.VendaProduto", b =>
+                {
+                    b.HasOne("Albertus.Domain.Models.Produto", "Produto")
+                        .WithMany("Vendas")
+                        .HasForeignKey("ProdutoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Albertus.Domain.Models.Venda", "Venda")
+                        .WithMany("Itens")
+                        .HasForeignKey("VendaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Produto");
+
+                    b.Navigation("Venda");
+                });
+
+            modelBuilder.Entity("FornecedorMarca", b =>
+                {
+                    b.HasOne("Albertus.Domain.Models.Fornecedor", null)
+                        .WithMany()
+                        .HasForeignKey("FornecedorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Albertus.Domain.Models.Marca", null)
+                        .WithMany()
+                        .HasForeignKey("MarcaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Albertus.Domain.Models.Categoria", b =>
+                {
+                    b.Navigation("Produtos");
+                });
+
+            modelBuilder.Entity("Albertus.Domain.Models.Cliente", b =>
+                {
+                    b.Navigation("Vendas");
+                });
+
+            modelBuilder.Entity("Albertus.Domain.Models.Compra", b =>
+                {
+                    b.Navigation("Itens");
+                });
+
             modelBuilder.Entity("Albertus.Domain.Models.Fornecedor", b =>
                 {
                     b.Navigation("Produtos");
+                });
+
+            modelBuilder.Entity("Albertus.Domain.Models.Produto", b =>
+                {
+                    b.Navigation("Compras");
+
+                    b.Navigation("Vendas");
+                });
+
+            modelBuilder.Entity("Albertus.Domain.Models.Venda", b =>
+                {
+                    b.Navigation("Itens");
                 });
 #pragma warning restore 612, 618
         }

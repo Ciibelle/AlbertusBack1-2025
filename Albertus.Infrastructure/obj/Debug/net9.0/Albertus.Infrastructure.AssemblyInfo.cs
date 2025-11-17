@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Albertus.Infrastructure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e35229c9955f8dbcc0bdeb07c19593595ba63b08")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f4e78b125b0c5934cedc1b22787f9892e7c335af")]
 [assembly: System.Reflection.AssemblyProductAttribute("Albertus.Infrastructure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Albertus.Infrastructure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

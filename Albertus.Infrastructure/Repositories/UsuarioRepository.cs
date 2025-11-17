@@ -1,57 +1,196 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
-using Albertus.Domain.Models;           // Importa o modelo de domínio que representa a entidade Usuario
-using Albertus.Infrastructure.Data;     // Importa o contexto do banco de dados
-using Albertus.Domain.Interfaces;       // Importa a interface que define os métodos que o repositório deve implementar
-using Microsoft.EntityFrameworkCore;    // Importa o EF Core para realizar operações assíncronas com o banco de dados
+using Albertus.Domain.Models;
+using Albertus.Domain.Interfaces;
+using Albertus.Infrastructure.Data;
+using Microsoft.EntityFrameworkCore;
+using Albertus.Domain.DTOs;
 
 namespace Albertus.Infrastructure.Repositories
 {
-    // Implementação da interface IUsuarioRepository, responsável por interagir com o banco de dados
     public class UsuarioRepository : IUsuarioRepository
     {
-        // Instância do contexto de banco de dados (injeção de dependência)
         private readonly AppDbContext _context;
 
-        // Construtor que recebe o contexto via injeção de dependência
         public UsuarioRepository(AppDbContext context)
         {
             _context = context;
         }
 
-        // Busca um usuário pelo email, retorna o primeiro que encontrar ou null
-        public async Task<Usuario> BuscarPorEmailAsync(string email)
-        {
-            return await _context.Usuario.FirstOrDefaultAsync(u => u.email == email);
-        }
+        public async Task<Usuario?> BuscarPorEmailAsync(string email)
+            => await _context.Usuario.FirstOrDefaultAsync(u => u.Email == email);
 
-        // Busca um usuário pelo ID (Guid), retorna o primeiro que encontrar ou null
-        public async Task<Usuario> BuscarPorIdAsync(Guid id)
-        {
-            return await _context.Usuario.FirstOrDefaultAsync(u => u.Id == id);
-        }
+        public async Task<Usuario?> BuscarPorIdAsync(Guid id)
+            => await _context.Usuario.FirstOrDefaultAsync(u => u.Id == id);
 
-        // Adiciona um novo usuário no banco e salva as alterações
         public async Task AdicionarAsync(Usuario usuario)
         {
-            _context.Usuario.Add(usuario); // Adiciona à tabela
-            await _context.SaveChangesAsync(); // Salva mudanças no banco
-        }
-
-        // Verifica se já existe um usuário com o email informado
-        public async Task<bool> UsuarioExisteAsync(string email)
-        {
-            return await _context.Usuario.AnyAsync(u => u.email == email);
-        }
-        ///////////////
-        public async Task AtualizarUsuarioAsync(Usuario usuario)
-        {
-            _context.Usuario.Update(usuario);
+            _context.Usuario.Add(usuario);
             await _context.SaveChangesAsync();
         }
-        ///////////////
+
+        public async Task AtualizarUsuarioAsync(Usuario usuario)
+        {
+            var usuarioExistente = await _context.Usuario.FindAsync(usuario.Id);
+            if (usuarioExistente == null)
+                throw new Exception("Usuário não encontrado.");
+
+            _context.Entry(usuarioExistente).CurrentValues.SetValues(usuario);
+            await _context.SaveChangesAsync();
+            _context.Entry(usuarioExistente).State = EntityState.Detached;
+        }
+
+        public async Task<bool> UsuarioExisteAsync(string email)
+            => await _context.Usuario.AnyAsync(u => u.Email == email);
+
+        public async Task<IEnumerable<UsuarioTableDTO>> ObterPaginadoAsync(int pagina, int quantidade, Guid? usuarioLogadoId = null, int? perfilLogado = null)
+        {
+            var query = _context.Usuario.AsNoTracking()
+                .Where(u => u.Ativo);
+
+            if (usuarioLogadoId.HasValue)
+                query = query.Where(u => u.Id != usuarioLogadoId.Value);
+
+            if (perfilLogado.HasValue)
+            {
+                var perfil = (PerfilUsuario)perfilLogado.Value;
+
+                query = perfil switch
+                {
+                    PerfilUsuario.AdminMaster => query,
+                    PerfilUsuario.Admin => query.Where(u => u.Perfil == PerfilUsuario.Colaborador),
+                    PerfilUsuario.Colaborador => query.Where(u => false),
+                    _ => query.Where(u => false)
+                };
+            }
+
+            return await query
+                .OrderByDescending(u => u.Id)
+                .Skip((pagina - 1) * quantidade)
+                .Take(quantidade)
+                .Select(u => new UsuarioTableDTO
+                {
+                    Id = u.Id,
+                    Nome = u.Nome,
+                    Email = u.Email,
+                    Perfil = (int)u.Perfil,
+                    Ativo = u.Ativo
+                })
+                .ToListAsync();
+        }
+
+        //public async Task<IEnumerable<UsuarioTableDTO>> ObterDesativadosPaginadoAsync(int pagina, int quantidade)
+        //{
+        //    return await _context.Usuario
+        //        .AsNoTracking()
+        //        .Where(u => !u.Ativo)
+        //        .OrderByDescending(u => u.Id)
+        //        .Skip((pagina - 1) * quantidade)
+        //        .Take(quantidade)
+        //        .Select(u => new UsuarioTableDTO
+        //        {
+        //            Id = u.Id,
+        //            Nome = u.Nome,
+        //            Email = u.Email,
+        //            Perfil = (int)u.Perfil,
+        //            Ativo = u.Ativo
+        //        })
+        //        .ToListAsync();
+        //}
+
+        public async Task<IEnumerable<UsuarioTableDTO>> ObterDesativadosPaginadoAsync(int pagina, int quantidade, Guid? usuarioLogadoId = null, int? perfilLogado = null)
+        {
+            var query = _context.Usuario
+                .AsNoTracking()
+                .Where(u => !u.Ativo);
+
+            if (usuarioLogadoId.HasValue)
+                query = query.Where(u => u.Id != usuarioLogadoId.Value);
+
+            if (perfilLogado.HasValue)
+            {
+                var perfil = (PerfilUsuario)perfilLogado.Value;
+
+                query = perfil switch
+                {
+                    PerfilUsuario.AdminMaster => query,
+                    PerfilUsuario.Admin => query.Where(u => u.Perfil == PerfilUsuario.Colaborador),
+                    PerfilUsuario.Colaborador => query.Where(u => false),
+                    _ => query.Where(u => false)
+                };
+            }
+
+            return await query
+                .OrderByDescending(u => u.Id)
+                .Skip((pagina - 1) * quantidade)
+                .Take(quantidade)
+                .Select(u => new UsuarioTableDTO
+                {
+                    Id = u.Id,
+                    Nome = u.Nome,
+                    Email = u.Email,
+                    Perfil = (int)u.Perfil,
+                    Ativo = u.Ativo
+                })
+                .ToListAsync();
+        }
+
+        public async Task<IEnumerable<UsuarioTableDTO>> ListarTodosAsync(Guid? usuarioLogadoId = null, int? perfilLogado = null)
+        {
+            var query = _context.Usuario
+                .AsNoTracking()
+                .Where(u => u.Ativo);
+
+            if (usuarioLogadoId.HasValue)
+                query = query.Where(u => u.Id != usuarioLogadoId.Value);
+
+            if (perfilLogado.HasValue)
+            {
+                var perfil = (PerfilUsuario)perfilLogado.Value;
+
+                query = perfil switch
+                {
+                    PerfilUsuario.AdminMaster => query,
+                    PerfilUsuario.Admin => query.Where(u => u.Perfil == PerfilUsuario.Colaborador),
+                    PerfilUsuario.Colaborador => query.Where(u => false),
+                    _ => query.Where(u => false)
+                };
+            }
+
+            return await query
+                .OrderBy(u => u.Nome)
+                .Select(u => new UsuarioTableDTO
+                {
+                    Id = u.Id,
+                    Nome = u.Nome,
+                    Email = u.Email,
+                    Perfil = (int)u.Perfil,
+                    Ativo = u.Ativo
+                })
+                .ToListAsync();
+        }
+
+        public async Task<IEnumerable<UsuarioTableDTO>> VerificarSemelhantesAsync(string nome, string email, PerfilUsuario perfil)
+        {
+            return await _context.Usuario
+                .AsNoTracking()
+                .Where(u =>
+                    u.Nome.ToLower().Contains(nome.ToLower()) ||
+                    u.Email.ToLower().Contains(email.ToLower()))
+                .Select(u => new UsuarioTableDTO
+                {
+                    Id = u.Id,
+                    Nome = u.Nome,
+                    Email = u.Email,
+                    Perfil = (int)u.Perfil,
+                    Ativo = u.Ativo
+                })
+                .ToListAsync();
+        }
+
+        public async Task<bool> ExisteAdminMasterAsync()
+            => await _context.Usuario.AnyAsync(u => u.Perfil == PerfilUsuario.AdminMaster);
     }
 }

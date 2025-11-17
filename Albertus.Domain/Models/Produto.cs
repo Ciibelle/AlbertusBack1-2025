@@ -11,11 +11,11 @@ namespace Albertus.Domain.Models
     {
         public Produto() { }
 
-        public Produto(string nome, string descricao, string categoria, string marca, decimal precoCusto, decimal precoVenda, string imagem, int estoque, int fornecedorId)
+        public Produto(string nome, string descricao, int? categoriaId, string marca, decimal precoCusto, decimal precoVenda, string imagem, int estoque, int fornecedorId)
         {
             Nome = nome;
             Descricao = descricao;
-            Categoria = categoria;
+            CategoriaId = categoriaId;
             Marca = marca;
             PrecoCusto = precoCusto;
             PrecoVenda = precoVenda;
@@ -27,12 +27,15 @@ namespace Albertus.Domain.Models
         public int Id { get; set; }
         public string Nome { get; set; }
         public string? Descricao { get; set; }
-        public string? Categoria { get; set; }
+
+        //Foreign Key
+        public int? CategoriaId { get; set; }
+        public Categoria? Categoria { get; set; }
+
         public string? Marca { get; set; }
 
         //Foreign Key
         public int FornecedorId { get; set; }
-        //Navegação
         public Fornecedor Fornecedor { get; set; }
 
         public decimal PrecoCusto { get; set; }
@@ -43,5 +46,8 @@ namespace Albertus.Domain.Models
         //public decimal Lucro => PrecoVenda - PrecoCusto;
         public int Estoque { get; set; }
         public bool Ativo { get; set; } = true;
+
+        public ICollection<CompraProduto> Compras { get; set; }
+        public ICollection<VendaProduto> Vendas { get; set; }
     }
 }

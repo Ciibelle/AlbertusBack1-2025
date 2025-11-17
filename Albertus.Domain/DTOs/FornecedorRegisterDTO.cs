@@ -37,6 +37,6 @@ namespace Albertus.Domain.DTOs
         public string Telefone { get; set; }
 
         [RegularExpression(@"^\d{14}$", ErrorMessage = "CNPJ inválido")]
-        public string? CNPJ { get; set; }
+        public string CNPJ { get; set; }
     }
 }

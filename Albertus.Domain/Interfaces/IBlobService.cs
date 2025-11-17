@@ -9,6 +9,8 @@ namespace Albertus.Domain.Interfaces
 {
     public interface IBlobService
     {
-        Task<string> UploadFileAsync(IFormFile file);
+        Task<string> UploadFileAsync(IFormFile file, string? fileName = null);
+        //Task<string> UploadFileAsync(string blobName, Stream stream, string? contentType = null);
+        Task DeleteFileAsync(string fileUrl);
     }
 }

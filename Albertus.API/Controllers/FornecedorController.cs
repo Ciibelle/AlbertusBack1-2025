@@ -19,19 +19,19 @@ namespace Albertus.API.Controllers
 
         // POST: api/fornecedor
         [HttpPost]
-        public async Task<IActionResult> Cadastrar([FromBody] FornecedorRegisterDTO dto)
+        public async Task<IActionResult> Cadastrar([FromBody] FornecedorRegisterDTO dto, [FromQuery] List<int>? marcasSelecionadas = null)
         {
             if (!ModelState.IsValid)
-                return BadRequest(ModelState); // evita 500 ou comportamento inesperado
+                return BadRequest(ModelState);
 
-            await _service.CadastrarAsync(dto);
+            await _service.CadastrarAsync(dto, marcasSelecionadas);
             return Ok(new { mensagem = "Fornecedor cadastrado com sucesso!" });
         }
 
         [HttpPost("verificar-semelhantes")]
         public async Task<IActionResult> VerificarSemelhantes([FromBody] FornecedorRegisterDTO dto)
         {
-            var similares = await _service.VerificarSemelhantesAsync(dto.Empresa, dto.Representante, dto.Telefone);
+            var similares = await _service.VerificarSemelhantesAsync(dto.Empresa, dto.Representante, dto.Telefone, dto.CNPJ);
             return Ok(similares);
         }
 
@@ -59,20 +59,32 @@ namespace Albertus.API.Controllers
 
         // GET: api/fornecedor/{id}
         [HttpGet("{id:int}")]
-        public async Task<ActionResult<Fornecedor>> ObterPorId(int id)
+        public async Task<IActionResult> ObterPorId(int id)
         {
-            var fornecedor = await _service.ObterPorIdAsync(id);
+            var fornecedor = await _service.ObterDetalhesAsync(id);
             if (fornecedor == null)
                 return NotFound(new { mensagem = "Fornecedor não encontrado." });
 
             return Ok(fornecedor);
         }
 
-        // PUT: api/fornecedor/{id}
-        [HttpPut("{id}")]
-        public async Task<IActionResult> Atualizar(int id, [FromBody] FornecedorRegisterDTO dto)
+        // GET: api/fornecedor/{id}/marcas
+        [HttpGet("{id:int}/marcas")]
+        public async Task<IActionResult> ObterMarcasPorFornecedor(int id)
         {
-            var atualizado = await _service.AtualizarAsync(id, dto);
+            var fornecedor = await _service.ObterDetalhesAsync(id);
+
+            if (fornecedor == null)
+                return NotFound(new { mensagem = "Fornecedor não encontrado." });
+
+            return Ok(fornecedor.Marcas);
+        }
+
+        // PUT: api/fornecedor/{id}
+        [HttpPut("{id:int}")]
+        public async Task<IActionResult> Atualizar(int id, [FromBody] FornecedorRegisterDTO dto, [FromQuery] List<int>? marcasSelecionadas = null)
+        {
+            var atualizado = await _service.AtualizarAsync(id, dto, marcasSelecionadas);
 
             if (!atualizado)
                 return NotFound(new { mensagem = "Fornecedor não encontrado para atualização." });

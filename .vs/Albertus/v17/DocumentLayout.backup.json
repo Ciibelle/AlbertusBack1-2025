@@ -1,12 +1,37 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\PI_NEW\\Albertus\\",
-  "Documents": [],
+  "WorkspaceRootPath": "C:\\Users\\cibel\\OneDrive\\Documentos\\Albertus1211\\Albertus\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{5E4F4F45-3A33-4BEC-B925-FD55F8846768}|Albertus.API\\Albertus.API.csproj|c:\\users\\cibel\\onedrive\\documentos\\albertus1211\\albertus\\albertus.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{5E4F4F45-3A33-4BEC-B925-FD55F8846768}|Albertus.API\\Albertus.API.csproj|solutionrelative:albertus.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
       "VerticalTabListWidth": 256,
-      "DocumentGroups": []
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\cibel\\OneDrive\\Documentos\\Albertus1211\\Albertus\\Albertus.API\\appsettings.json",
+              "RelativeDocumentMoniker": "Albertus.API\\appsettings.json",
+              "ToolTip": "C:\\Users\\cibel\\OneDrive\\Documentos\\Albertus1211\\Albertus\\Albertus.API\\appsettings.json",
+              "RelativeToolTip": "Albertus.API\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAABBAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-11-12T14:15:06.05Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
     }
   ]
 }

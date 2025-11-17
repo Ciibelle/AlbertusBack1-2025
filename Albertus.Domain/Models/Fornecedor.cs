@@ -35,10 +35,11 @@ namespace Albertus.Domain.Models
         public string? Estado { get; set; }
         public string? Email { get; set; }
         public string Telefone { get; set; }
-        public string? CNPJ { get; set; }
+        public string CNPJ { get; set; }
         public bool Ativo { get; set; } = true;
 
-        public ICollection<Produto> Produtos { get; set; }
-
+        //public ICollection<Produto> Produtos { get; set; }
+        public ICollection<Produto> Produtos { get; set; } = new List<Produto>();
+        public ICollection<Marca> Marcas { get; set; } = new List<Marca>();
     }
 }

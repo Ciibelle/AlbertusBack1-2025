@@ -11,11 +11,7 @@ namespace Albertus.Domain.DTOs
     // DTO (Data Transfer Object) usado para login de usuário
     public class UsuarioLoginDTO
     {
-        //public string Token { get; set; }
-        //public string nome { get; set; }
-        public string email { get; set; } // Propriedade que armazena o email do usuário
-        public string senha { get; set; }
-        //public PerfilUsuario perfil { get; set; }
-        //public bool senhaProvisoria { get; set; }
+        public string Email { get; set; }
+        public string Senha { get; set; }
     }
 }

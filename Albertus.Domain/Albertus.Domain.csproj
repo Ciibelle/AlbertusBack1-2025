@@ -16,10 +16,13 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Remove="DTOs\Class1.cs" />
     <Compile Remove="DTOs\UsuarioUpdate.cs" />
+    <Compile Remove="DTOs\UsuarioUpdatePrimeiroAcesso.cs" />
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="Azure.AI.ContentSafety" Version="1.0.0" />
     <PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
     <PackageReference Include="Microsoft.AspNetCore.Http" Version="2.3.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.0" />
@@ -32,6 +35,7 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
   </ItemGroup>
 
 </Project>

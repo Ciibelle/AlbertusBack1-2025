@@ -3,16 +3,15 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Albertus.Domain.Models;
 
 namespace Albertus.Domain.DTOs
 {
     public class UsuarioUpdateDTO
     {
-        public string nome { get; set; }
-        public string email { get; set; }
-        public string senha { get; set; }
-        public string confSenha { get; set; }
-
-        public bool atualizandoSenhaProvisoria { get; set; } = false;
+        public string Nome { get; set; }
+        public string Email { get; set; }
+        public int Perfil { get; set; }
+        public bool Ativo { get; set; }
     }
 }

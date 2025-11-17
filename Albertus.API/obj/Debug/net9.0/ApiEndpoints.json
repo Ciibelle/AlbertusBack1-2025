@@ -1,5 +1,84 @@
 [
   {
+    "ContainingType": "Albertus.API.Controllers.CategoriaController",
+    "Method": "Cadastrar",
+    "RelativePath": "api/Categoria",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "Albertus.Domain.DTOs.CategoriaRegisterDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Albertus.API.Controllers.CategoriaController",
+    "Method": "Listar",
+    "RelativePath": "api/Categoria",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Albertus.API.Controllers.CategoriaController",
+    "Method": "ObterPorId",
+    "RelativePath": "api/Categoria/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Albertus.API.Controllers.CategoriaController",
+    "Method": "Atualizar",
+    "RelativePath": "api/Categoria/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "Albertus.Domain.DTOs.CategoriaRegisterDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Albertus.API.Controllers.CategoriaController",
+    "Method": "Excluir",
+    "RelativePath": "api/Categoria/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "Albertus.API.Controllers.ClienteController",
     "Method": "Cadastrar",
     "RelativePath": "api/Cliente",
@@ -147,6 +226,174 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "Albertus.API.Controllers.CompraController",
+    "Method": "GetCompras",
+    "RelativePath": "api/Compra",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "page",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "size",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[Albertus.Domain.DTOs.CompraTableDTO, Albertus.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Albertus.API.Controllers.CompraController",
+    "Method": "CriarCompra",
+    "RelativePath": "api/Compra",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "Albertus.Domain.DTOs.CompraCreateDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Albertus.API.Controllers.CompraController",
+    "Method": "ExcluirProdutoDaCompra",
+    "RelativePath": "api/Compra/{compraId}/produto/{produtoId}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "compraId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "produtoId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Albertus.API.Controllers.CompraController",
+    "Method": "GetCompra",
+    "RelativePath": "api/Compra/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "Albertus.Domain.DTOs.CompraDetailsDTO",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Albertus.API.Controllers.CompraController",
+    "Method": "AtualizarCompra",
+    "RelativePath": "api/Compra/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "Albertus.Domain.DTOs.CompraUpdateDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Albertus.API.Controllers.CompraController",
+    "Method": "ExcluirCompra",
+    "RelativePath": "api/Compra/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Albertus.API.Controllers.CompraController",
+    "Method": "ConfirmarRecebimento",
+    "RelativePath": "api/Compra/{id}/confirmar-recebimento",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Albertus.API.Controllers.CompraController",
+    "Method": "ListarPaginado",
+    "RelativePath": "api/Compra/paginado",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "pagina",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "quantidade",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "Albertus.API.Controllers.FornecedorController",
     "Method": "Cadastrar",
     "RelativePath": "api/Fornecedor",
@@ -158,6 +405,11 @@
         "Name": "dto",
         "Type": "Albertus.Domain.DTOs.FornecedorRegisterDTO",
         "IsRequired": true
+      },
+      {
+        "Name": "marcasSelecionadas",
+        "Type": "System.Collections.Generic.List\u00601[[System.Int32, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
       }
     ],
     "ReturnTypes": []
@@ -176,17 +428,7 @@
         "IsRequired": true
       }
     ],
-    "ReturnTypes": [
-      {
-        "Type": "Albertus.Domain.Models.Fornecedor",
-        "MediaTypes": [
-          "text/plain",
-          "application/json",
-          "text/json"
-        ],
-        "StatusCode": 200
-      }
-    ]
+    "ReturnTypes": []
   },
   {
     "ContainingType": "Albertus.API.Controllers.FornecedorController",
@@ -205,6 +447,11 @@
         "Name": "dto",
         "Type": "Albertus.Domain.DTOs.FornecedorRegisterDTO",
         "IsRequired": true
+      },
+      {
+        "Name": "marcasSelecionadas",
+        "Type": "System.Collections.Generic.List\u00601[[System.Int32, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
       }
     ],
     "ReturnTypes": []
@@ -214,6 +461,22 @@
     "Method": "AtivarOuDesativar",
     "RelativePath": "api/Fornecedor/{id}",
     "HttpMethod": "PATCH",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Albertus.API.Controllers.FornecedorController",
+    "Method": "ObterMarcasPorFornecedor",
+    "RelativePath": "api/Fornecedor/{id}/marcas",
+    "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
     "Parameters": [
@@ -294,6 +557,69 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "Albertus.API.Controllers.MarcaController",
+    "Method": "ListarTodas",
+    "RelativePath": "api/Marca",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Albertus.API.Controllers.MarcaController",
+    "Method": "Cadastrar",
+    "RelativePath": "api/Marca",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "Albertus.Domain.DTOs.MarcaRegisterDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Albertus.API.Controllers.MarcaController",
+    "Method": "Atualizar",
+    "RelativePath": "api/Marca/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "Albertus.Domain.DTOs.MarcaUpdateDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Albertus.API.Controllers.MarcaController",
+    "Method": "Remover",
+    "RelativePath": "api/Marca/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "Albertus.API.Controllers.ProdutoController",
     "Method": "Cadastrar",
     "RelativePath": "api/Produto",
@@ -312,8 +638,8 @@
         "IsRequired": false
       },
       {
-        "Name": "Categoria",
-        "Type": "System.String",
+        "Name": "CategoriaId",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
         "IsRequired": false
       },
       {
@@ -370,7 +696,7 @@
     ],
     "ReturnTypes": [
       {
-        "Type": "Albertus.Domain.Models.Produto",
+        "Type": "Albertus.Domain.DTOs.ProdutoDetailsDTO",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -404,8 +730,8 @@
         "IsRequired": false
       },
       {
-        "Name": "Categoria",
-        "Type": "System.String",
+        "Name": "CategoriaId",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
         "IsRequired": false
       },
       {
@@ -516,6 +842,16 @@
   },
   {
     "ContainingType": "Albertus.API.Controllers.ProdutoController",
+    "Method": "ObterTotalProdutosAtivos",
+    "RelativePath": "api/Produto/total-ativos",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Albertus.API.Controllers.ProdutoController",
     "Method": "VerificarSemelhantes",
     "RelativePath": "api/Produto/verificar-semelhantes",
     "HttpMethod": "POST",
@@ -542,6 +878,38 @@
   },
   {
     "ContainingType": "Albertus.API.Controllers.UsuarioController",
+    "Method": "ObterPorId",
+    "RelativePath": "api/Usuario/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Albertus.API.Controllers.UsuarioController",
+    "Method": "AtivarOuDesativar",
+    "RelativePath": "api/Usuario/{id}",
+    "HttpMethod": "PATCH",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Albertus.API.Controllers.UsuarioController",
     "Method": "AtualizarUsuario",
     "RelativePath": "api/Usuario/atualizar/{id}",
     "HttpMethod": "PUT",
@@ -557,6 +925,27 @@
         "Name": "dto",
         "Type": "Albertus.Domain.DTOs.UsuarioUpdateDTO",
         "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Albertus.API.Controllers.UsuarioController",
+    "Method": "ListarDesativados",
+    "RelativePath": "api/Usuario/desativados",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "pagina",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "quantidade",
+        "Type": "System.Int32",
+        "IsRequired": false
       }
     ],
     "ReturnTypes": []
@@ -579,12 +968,49 @@
   },
   {
     "ContainingType": "Albertus.API.Controllers.UsuarioController",
+    "Method": "ListarPaginado",
+    "RelativePath": "api/Usuario/paginado",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "pagina",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "quantidade",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Albertus.API.Controllers.UsuarioController",
     "Method": "GetPerfil",
     "RelativePath": "api/Usuario/perfil",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
     "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Albertus.API.Controllers.UsuarioController",
+    "Method": "PrimeiroAcesso",
+    "RelativePath": "api/Usuario/primeiro-acesso",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "Albertus.Domain.DTOs.UsuarioUpdatePrimeiroAcessoDTO",
+        "IsRequired": true
+      }
+    ],
     "ReturnTypes": []
   },
   {
@@ -598,6 +1024,163 @@
       {
         "Name": "dto",
         "Type": "Albertus.Domain.DTOs.UsuarioRegisterDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Albertus.API.Controllers.UsuarioController",
+    "Method": "Listar",
+    "RelativePath": "api/Usuario/todos",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Albertus.API.Controllers.UsuarioController",
+    "Method": "VerificarSemelhantes",
+    "RelativePath": "api/Usuario/verificar-semelhantes",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "Albertus.Domain.DTOs.UsuarioRegisterDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Albertus.API.Controllers.VendaController",
+    "Method": "GetVendas",
+    "RelativePath": "api/Venda",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "page",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "size",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[Albertus.Domain.DTOs.VendaTableDTO, Albertus.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Albertus.API.Controllers.VendaController",
+    "Method": "CriarVenda",
+    "RelativePath": "api/Venda",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "Albertus.Domain.DTOs.VendaCreateDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Albertus.API.Controllers.VendaController",
+    "Method": "GetVenda",
+    "RelativePath": "api/Venda/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "Albertus.Domain.DTOs.VendaDetailsDTO",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Albertus.API.Controllers.VendaController",
+    "Method": "ExcluirVenda",
+    "RelativePath": "api/Venda/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Albertus.API.Controllers.VendaController",
+    "Method": "GetVendasCliente",
+    "RelativePath": "api/Venda/cliente/{clienteId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "clienteId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[Albertus.Domain.DTOs.VendaTableDTO, Albertus.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Albertus.API.Controllers.VendaController",
+    "Method": "ReceberVendas",
+    "RelativePath": "api/Venda/receber",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "Albertus.Domain.DTOs.ReceberVendasDTO",
         "IsRequired": true
       }
     ],

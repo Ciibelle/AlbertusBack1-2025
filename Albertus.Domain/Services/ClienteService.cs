@@ -25,6 +25,7 @@ namespace Albertus.Domain.Services
             {
                 Nome = dto.Nome,
                 CPF = dto.CPF,
+                CNPJ = dto.CNPJ,
                 Telefone = dto.Telefone,
                 CEP = dto.CEP,
                 Endereco = dto.Endereco,

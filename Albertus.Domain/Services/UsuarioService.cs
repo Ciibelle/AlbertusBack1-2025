@@ -1,125 +1,169 @@
-﻿using Albertus.Domain.DTOs;                    // Importa os DTOs de entrada de dados
-using Albertus.Domain.Interfaces;              // Importa a interface de serviço
-using Albertus.Domain.Models;                  // Importa o modelo de domínio Usuario
-using Microsoft.Extensions.Configuration;      // Para acessar configurações da aplicação (appsettings.json)
-using Microsoft.IdentityModel.Tokens;          // Para manipular tokens de segurança
-using System.IdentityModel.Tokens.Jwt;         // Para gerar tokens JWT
-using System.Security.Claims;                  // Para definir as claims do JWT
-using System.Text;                             // Para converter string para bytes (encoding)
+﻿using Albertus.Domain.DTOs;
+using Albertus.Domain.Interfaces;
+using Albertus.Domain.Models;
+using Microsoft.Extensions.Configuration;
+using Microsoft.IdentityModel.Tokens;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using System.Text;
 
 namespace Albertus.Domain.Services
 {
-    // Implementação da interface IUsuarioService
     public class UsuarioService : IUsuarioService
     {
-        // Injeção de dependência dos repositórios e das configurações
         private readonly IUsuarioRepository _usuarioRepository;
         private readonly IConfiguration _configuration;
 
-        // Construtor da classe
         public UsuarioService(IUsuarioRepository usuarioRepository, IConfiguration configuration)
         {
             _usuarioRepository = usuarioRepository;
             _configuration = configuration;
         }
 
-        // Método para registrar um novo usuário
-        public async Task<bool> RegistrarUsuarioAsync(UsuarioRegisterDTO usuarioRegisterDTO)
+        // ---------------------- CADASTRO ----------------------
+        public async Task<UsuarioRegisterResponseDTO?> RegistrarUsuarioAsync(UsuarioRegisterDTO usuarioRegisterDTO)
         {
-            // Verifica se o email já está cadastrado
-            var usuarioExistente = await _usuarioRepository.BuscarPorEmailAsync(usuarioRegisterDTO.email);
+            var usuarioExistente = await _usuarioRepository.BuscarPorEmailAsync(usuarioRegisterDTO.Email);
             if (usuarioExistente != null)
-                return false; // Já existe usuário com esse email
+                return null;
 
-            // Gera o hash da senha para não armazenar a senha em texto puro
-            var senhaHash = BCrypt.Net.BCrypt.HashPassword(usuarioRegisterDTO.senha);
+            string senhaProvisoria = GerarSenhaProvisoria();
 
-            // Cria uma nova instância do usuário
             var novoUsuario = new Usuario
             {
-                Id = Guid.NewGuid(),                  // Gera um ID único
-                nome = usuarioRegisterDTO.nome,
-                email = usuarioRegisterDTO.email,
-                senhaHash = senhaHash
+                Id = Guid.NewGuid(),
+                Nome = usuarioRegisterDTO.Nome,
+                Email = usuarioRegisterDTO.Email,
+                SenhaHash = BCrypt.Net.BCrypt.HashPassword(senhaProvisoria),
+                Perfil = (PerfilUsuario)usuarioRegisterDTO.Perfil,
+                SenhaProvisoria = true,
+                Ativo = true,
+                DadosConfirmados = usuarioRegisterDTO.Perfil == 1 ? false : true // AdminMaster = 1
             };
 
-            // Adiciona o novo usuário ao repositório (banco de dados)
             await _usuarioRepository.AdicionarAsync(novoUsuario);
+
+            return new UsuarioRegisterResponseDTO
+            {
+                Id = novoUsuario.Id,
+                Nome = novoUsuario.Nome,
+                Email = novoUsuario.Email,
+                Perfil = (int)novoUsuario.Perfil,
+                SenhaProvisoria = senhaProvisoria
+            };
+        }
+
+        // ---------------------- LOGIN ----------------------
+        public async Task<UsuarioLoginResponseDTO?> LoginUsuarioAsync(UsuarioLoginDTO usuarioLoginDTO)
+        {
+            var usuario = await _usuarioRepository.BuscarPorEmailAsync(usuarioLoginDTO.Email);
+            if (usuario == null)
+                return null;
+
+            // Verifica bloqueio
+            if (usuario.BloqueadoAte.HasValue && usuario.BloqueadoAte > DateTime.UtcNow)
+            {
+                var tz = TimeZoneInfo.FindSystemTimeZoneById(
+#if WINDOWS
+                    "E. South America Standard Time"
+#else
+                    "America/Sao_Paulo"
+#endif
+                );
+                var horario = TimeZoneInfo.ConvertTimeFromUtc(usuario.BloqueadoAte.Value, tz);
+                throw new InvalidOperationException($"Usuário bloqueado até {horario:HH:mm}. Tente novamente mais tarde.");
+            }
+
+            // Verifica senha
+            bool senhaValida = BCrypt.Net.BCrypt.Verify(usuarioLoginDTO.Senha, usuario.SenhaHash);
+            if (!senhaValida)
+            {
+                usuario.TentativasLogin++;
+                await _usuarioRepository.AtualizarUsuarioAsync(usuario);
+
+                if (usuario.TentativasLogin >= 3)
+                {
+                    usuario.BloqueadoAte = DateTime.UtcNow.AddMinutes(1);
+                    usuario.TentativasLogin = 0;
+                    await _usuarioRepository.AtualizarUsuarioAsync(usuario);
+                }
+
+                return null;
+            }
+
+            usuario.TentativasLogin = 0;
+            usuario.BloqueadoAte = null;
+            await _usuarioRepository.AtualizarUsuarioAsync(usuario);
+
+            string token = GerarToken(usuario);
+
+            return new UsuarioLoginResponseDTO
+            {
+                Token = token,
+                Nome = usuario.Nome,
+                Perfil = (int)usuario.Perfil,
+                SenhaProvisoria = usuario.SenhaProvisoria,
+                DadosConfirmados = usuario.DadosConfirmados
+            };
+        }
+
+        // ---------------------- ATUALIZAÇÕES ----------------------
+        public async Task<bool> AtualizarUsuarioAsync(Guid id, UsuarioUpdateDTO dto)
+        {
+            var usuario = await _usuarioRepository.BuscarPorIdAsync(id);
+            if (usuario == null)
+                return false;
+
+            usuario.Nome = dto.Nome;
+            usuario.Email = dto.Email;
+            usuario.Perfil = (PerfilUsuario)dto.Perfil;
+            usuario.Ativo = dto.Ativo;
+
+            await _usuarioRepository.AtualizarUsuarioAsync(usuario);
             return true;
         }
 
-        // Método para login do usuário
-        public async Task<LoginResponseDTO> LoginUsuarioAsync(UsuarioLoginDTO usuarioLoginDTO)
+        public async Task<Usuario?> AtualizarPrimeiroAcessoAsync(Guid id, UsuarioUpdatePrimeiroAcessoDTO dto)
         {
-            // Busca o usuário pelo email
-            var usuario = await _usuarioRepository.BuscarPorEmailAsync(usuarioLoginDTO.email);
-            if (usuario == null)
-                return null; // Usuário não encontrado
+            var usuario = await _usuarioRepository.BuscarPorIdAsync(id);
+            if (usuario == null) return null;
 
-            // Verifica se a senha informada é válida
-            var senhaValida = BCrypt.Net.BCrypt.Verify(usuarioLoginDTO.senha, usuario.senhaHash);
-            if (!senhaValida)
-                return null; // Senha incorreta
+            var outroComMesmoEmail = await _usuarioRepository.BuscarPorEmailAsync(dto.Email);
+            if (outroComMesmoEmail != null && outroComMesmoEmail.Id != usuario.Id)
+                return null;
 
-            // Verifica se é admin com credenciais provisórias
-            bool isAdminProvisorio = usuario.email == "admin@admin.com" && usuarioLoginDTO.senha == "Admin@123";
+            if (dto.Senha != dto.ConfSenha)
+                return null;
 
-            // Geração do token JWT
-            var tokenHandler = new JwtSecurityTokenHandler();
-            var key = Encoding.ASCII.GetBytes(_configuration["Jwt:Key"]); // Pega a chave secreta do appsettings.json
+            usuario.Nome = dto.Nome;
+            usuario.Email = dto.Email;
+            usuario.SenhaHash = BCrypt.Net.BCrypt.HashPassword(dto.Senha);
+            usuario.SenhaProvisoria = false;
+            usuario.DadosConfirmados = true;
 
-            // Define as informações (claims) que estarão no token
-            var tokenDescriptor = new SecurityTokenDescriptor
-            {
-                Subject = new ClaimsIdentity(new[]
-                {
-                    new Claim(ClaimTypes.NameIdentifier, usuario.Id.ToString()), // ID do usuário
-                    new Claim(ClaimTypes.Email, usuario.email),                  // Email do usuário
-                    new Claim("name", usuario.nome),                             // Nome do usuário
-                    new Claim(ClaimTypes.Role, usuario.perfil.ToString())
-                }),
-                Expires = DateTime.UtcNow.AddHours(3),      // Tempo de expiração do token
-                SigningCredentials = new SigningCredentials(
-                    new SymmetricSecurityKey(key),          // Chave de assinatura
-                    SecurityAlgorithms.HmacSha256Signature  // Algoritmo de criptografia
-                )
-            };
-
-            var token = tokenHandler.CreateToken(tokenDescriptor);
-            string tokenString = tokenHandler.WriteToken(token);
-
-            return new LoginResponseDTO
-            {
-                Token = tokenString,
-                CredencialProvisoriaADM = isAdminProvisorio
-            };
+            await _usuarioRepository.AtualizarUsuarioAsync(usuario);
+            return usuario;
         }
 
-        // Método para buscar usuário por email
-        public async Task<Usuario?> ObterUsuarioPorEmailAsync(string email)
-        {
-            return await _usuarioRepository.BuscarPorEmailAsync(email);
-        }
-
-        public async Task<Usuario?> ObterUsuarioPorIdAsync(Guid id)
-        {
-            return await _usuarioRepository.BuscarPorIdAsync(id);
-        }
-
+        // ---------------------- TOKEN ----------------------
         public string GerarToken(Usuario usuario)
         {
             var tokenHandler = new JwtSecurityTokenHandler();
-            var key = Encoding.ASCII.GetBytes(_configuration["Jwt:Key"]);
+            var key = Encoding.UTF8.GetBytes(
+                _configuration["Jwt:Key"] ?? throw new InvalidOperationException("Jwt:Key não configurada")
+            );
+
+            var claims = new[]
+            {
+                new Claim(ClaimTypes.NameIdentifier, usuario.Id.ToString()),
+                new Claim(ClaimTypes.Email, usuario.Email),
+                new Claim("name", usuario.Nome),
+                new Claim(ClaimTypes.Role, ((int)usuario.Perfil).ToString())
+            };
 
             var tokenDescriptor = new SecurityTokenDescriptor
             {
-                Subject = new ClaimsIdentity(new[]
-                {
-            new Claim(ClaimTypes.NameIdentifier, usuario.Id.ToString()),
-            new Claim(ClaimTypes.Email, usuario.email),
-            new Claim("name", usuario.nome),
-            new Claim(ClaimTypes.Role, usuario.perfil.ToString())
-        }),
+                Subject = new ClaimsIdentity(claims),
                 Expires = DateTime.UtcNow.AddHours(3),
                 SigningCredentials = new SigningCredentials(
                     new SymmetricSecurityKey(key),
@@ -131,23 +175,75 @@ namespace Albertus.Domain.Services
             return tokenHandler.WriteToken(token);
         }
 
-        /////////
-        public async Task<bool> AtualizarUsuarioAsync(Guid id, UsuarioUpdateDTO dto)
+        // ---------------------- SENHA PROVISÓRIA ----------------------
+        private string GerarSenhaProvisoria()
+        {
+            const string maiusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            const string minusculas = "abcdefghijklmnopqrstuvwxyz";
+            const string numeros = "0123456789";
+            const string especiais = "!@#$%^&*";
+
+            var random = new Random();
+            var senha = new List<char>
+            {
+                maiusculas[random.Next(maiusculas.Length)],
+                minusculas[random.Next(minusculas.Length)],
+                numeros[random.Next(numeros.Length)],
+                especiais[random.Next(especiais.Length)]
+            };
+
+            string todos = maiusculas + minusculas + numeros + especiais;
+            for (int i = senha.Count; i < 8; i++)
+                senha.Add(todos[random.Next(todos.Length)]);
+
+            return new string(senha.OrderBy(_ => random.Next()).ToArray());
+        }
+
+        // ---------------------- AUXILIARES ----------------------
+        public async Task<Usuario?> ObterUsuarioPorEmailAsync(string email)
+            => await _usuarioRepository.BuscarPorEmailAsync(email);
+
+        public async Task<Usuario?> ObterUsuarioPorIdAsync(Guid id)
+            => await _usuarioRepository.BuscarPorIdAsync(id);
+
+        //public async Task<IEnumerable<UsuarioTableDTO>> ListarPaginadoAsync(int pagina, int quantidade, Guid? usuarioLogadoId = null)
+        //    => await _usuarioRepository.ObterPaginadoAsync(pagina, quantidade, usuarioLogadoId);
+
+        public async Task<IEnumerable<UsuarioTableDTO>> ListarPaginadoAsync(int pagina, int quantidade, Guid? usuarioLogadoId = null, int? perfilLogado = null)
+        {
+            return await _usuarioRepository.ObterPaginadoAsync(pagina, quantidade, usuarioLogadoId, perfilLogado);
+        }
+
+        //public async Task<IEnumerable<UsuarioTableDTO>> ListarDesativadosAsync(int pagina, int quantidade)
+        //    => await _usuarioRepository.ObterDesativadosPaginadoAsync(pagina, quantidade);
+
+        public async Task<IEnumerable<UsuarioTableDTO>> ListarDesativadosAsync(int pagina, int quantidade, Guid? usuarioLogadoId = null, int? perfilLogado = null)
+        {
+            return await _usuarioRepository.ObterDesativadosPaginadoAsync(pagina, quantidade, usuarioLogadoId, perfilLogado);
+        }
+
+        public async Task AtivarOuDesativarAsync(Guid id)
         {
             var usuario = await _usuarioRepository.BuscarPorIdAsync(id);
-            if (usuario == null)
-                return false;
-
-            if (dto.senha != dto.confSenha)
-                return false;
-
-            usuario.nome = dto.nome;
-            usuario.email = dto.email;
-            usuario.senhaHash = BCrypt.Net.BCrypt.HashPassword(dto.senha);
-
-            await _usuarioRepository.AtualizarUsuarioAsync(usuario);
-            return true;
+            if (usuario != null)
+            {
+                usuario.Ativo = !usuario.Ativo;
+                await _usuarioRepository.AtualizarUsuarioAsync(usuario);
+            }
         }
-        //////////
+
+        public async Task<IEnumerable<UsuarioTableDTO>> ListarTodosAsync(Guid? usuarioLogadoId = null, int? perfilLogado = null)
+            => await _usuarioRepository.ListarTodosAsync(usuarioLogadoId, perfilLogado);
+
+        public async Task<IEnumerable<UsuarioTableDTO>> VerificarSemelhantesAsync(string nome, string email, int perfil)
+        {
+            if (!Enum.IsDefined(typeof(PerfilUsuario), perfil))
+            {
+                return Enumerable.Empty<UsuarioTableDTO>();
+            }
+
+            var perfilEnum = (PerfilUsuario)perfil;
+            return await _usuarioRepository.VerificarSemelhantesAsync(nome, email, perfilEnum);
+        }
     }
 }

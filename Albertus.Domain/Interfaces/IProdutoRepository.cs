@@ -18,5 +18,6 @@ namespace Albertus.Domain.Interfaces
         Task<Produto> ObterDetalhadoPorIdAsync(int id);
         Task<IEnumerable<ProdutoTableDTO>> ListarTodosAsync();
         Task<IEnumerable<ProdutoTableDTO>> VerificarSemelhantesAsync(string nome);
+        Task<int> ObterTotalAtivosAsync();
     }
 }

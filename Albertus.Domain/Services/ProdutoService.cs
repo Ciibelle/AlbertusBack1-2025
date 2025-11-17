@@ -39,7 +39,7 @@ namespace Albertus.Domain.Services
             {
                 Nome = dto.Nome,
                 Descricao = dto.Descricao,
-                Categoria = dto.Categoria,
+                CategoriaId = dto.CategoriaId == 0 ? null : dto.CategoriaId,
                 Marca = dto.Marca,
                 FornecedorId = dto.FornecedorId,
                 PrecoCusto = dto.PrecoCusto,
@@ -86,16 +86,25 @@ namespace Albertus.Domain.Services
 
             produto.Nome = dto.Nome;
             produto.Descricao = dto.Descricao;
-            produto.Categoria = dto.Categoria;
+            produto.CategoriaId = dto.CategoriaId == 0 ? null : dto.CategoriaId;
             produto.Marca = dto.Marca;
             produto.FornecedorId = dto.FornecedorId;
             produto.PrecoCusto = dto.PrecoCusto;
             produto.PrecoVenda = dto.PrecoVenda;
             produto.Estoque = dto.Estoque;
+
             if (imagem != null && imagem.Length > 0)
             {
-                // Se veio imagem nova, faz upload e substitui
-                produto.Imagem = await _blobService.UploadFileAsync(imagem);
+                // Deleta a antiga, se existir
+                if (!string.IsNullOrWhiteSpace(produto.Imagem) &&
+                    !produto.Imagem.Contains("assets/imgProd.png"))
+                {
+                    await _blobService.DeleteFileAsync(produto.Imagem);
+                }
+
+                // Cria nome fixo baseado no produtoId
+                var nomeArquivo = $"produto-{produto.Id}{Path.GetExtension(imagem.FileName)}";
+                produto.Imagem = await _blobService.UploadFileAsync(imagem, nomeArquivo);
             }
 
             // Se não veio imagem e está null, aplica a padrão
@@ -124,7 +133,8 @@ namespace Albertus.Domain.Services
                 Id = produto.Id,
                 Nome = produto.Nome,
                 Descricao = produto.Descricao,
-                Categoria = produto.Categoria,
+                CategoriaId = produto.CategoriaId ?? 0,
+                NomeCategoria = produto.Categoria?.Nome ?? "Sem categoria",
                 Marca = produto.Marca,
                 PrecoCusto = produto.PrecoCusto,
                 PrecoVenda = produto.PrecoVenda,
@@ -132,6 +142,7 @@ namespace Albertus.Domain.Services
                     ? "assets/imgProd.png"
                     : produto.Imagem,
                 Estoque = produto.Estoque,
+                FornecedorId = produto.FornecedorId,
                 NomeFornecedor = produto.Fornecedor?.Empresa ?? "Fornecedor não informado"
             };
         }
@@ -144,6 +155,11 @@ namespace Albertus.Domain.Services
         public async Task<IEnumerable<ProdutoTableDTO>> VerificarSemelhantesAsync(string nome)
         {
             return await _repository.VerificarSemelhantesAsync(nome);
+        }
+
+        public async Task<int> ObterTotalAtivosAsync()
+        {
+            return await _repository.ObterTotalAtivosAsync();
         }
     }
 }

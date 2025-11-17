@@ -28,13 +28,17 @@ namespace Albertus.Infrastructure.Repositories
 
         public async Task<Produto> ObterPorIdAsync(int id)
         {
-            return await _context.Produto.FirstOrDefaultAsync(p => p.Id == id);
+            return await _context.Produto
+                .Include(p => p.Fornecedor)
+                .Include(p => p.Categoria)
+                .FirstOrDefaultAsync(p => p.Id == id);
         }
 
         public async Task<IEnumerable<ProdutoTableDTO>> ObterPaginadoAsync(int pagina, int quantidade)
         {
             return await _context.Produto
                 .Include(p => p.Fornecedor) //Incluir a navegação
+                .Include(p => p.Categoria)
                 .AsNoTracking()
                 .OrderByDescending(p => p.Id)
                 .Skip((pagina - 1) * quantidade)
@@ -46,6 +50,7 @@ namespace Albertus.Infrastructure.Repositories
                     PrecoVenda = p.PrecoVenda,
                     Estoque = p.Estoque,
                     NomeFornecedor = p.Fornecedor.Empresa,
+                    NomeCategoria = p.Categoria != null ? p.Categoria.Nome : "Sem categoria",
                     Imagem = p.Imagem,
                     Ativo = p.Ativo
                 })
@@ -56,6 +61,7 @@ namespace Albertus.Infrastructure.Repositories
         {
             return await _context.Produto
                 .Include(p => p.Fornecedor) //Incluir a navegação
+                .Include(p => p.Categoria)
                 .AsNoTracking()
                 .Where(p => !p.Ativo)
                 .OrderByDescending(p => p.Id)
@@ -68,6 +74,7 @@ namespace Albertus.Infrastructure.Repositories
                     PrecoVenda = p.PrecoVenda,
                     Estoque = p.Estoque,
                     NomeFornecedor = p.Fornecedor.Empresa,
+                    NomeCategoria = p.Categoria != null ? p.Categoria.Nome : "Sem categoria",
                     Imagem = p.Imagem,
                     Ativo = p.Ativo
                 })
@@ -84,22 +91,28 @@ namespace Albertus.Infrastructure.Repositories
         {
             return await _context.Produto
                 .Include(p => p.Fornecedor)
+                .Include(p => p.Categoria)
                 .FirstOrDefaultAsync(p => p.Id == id);
         }
 
         public async Task<IEnumerable<ProdutoTableDTO>> ListarTodosAsync()
         {
             return await _context.Produto
+                .Include(p => p.Fornecedor) //Incluir a navegação
+                .Include(p => p.Categoria)
                 .AsNoTracking()
                 .Where(p => p.Ativo)
                 .OrderBy(p => p.Nome)
                 .Select(p => new ProdutoTableDTO
                 {
                     Id = p.Id,
+                    //Imagem = p.Imagem,
+                    Imagem = string.IsNullOrWhiteSpace(p.Imagem) ? "assets/imgProd.png" : p.Imagem,
                     Nome = p.Nome,
                     PrecoVenda = p.PrecoVenda,
                     Estoque = p.Estoque,
                     NomeFornecedor = p.Fornecedor.Empresa,
+                    NomeCategoria = p.Categoria != null ? p.Categoria.Nome : "Sem categoria",
                     Ativo = p.Ativo
                 })
                 .ToListAsync();
@@ -118,6 +131,11 @@ namespace Albertus.Infrastructure.Repositories
                     Ativo = p.Ativo
                 })
                 .ToListAsync();
+        }
+
+        public async Task<int> ObterTotalAtivosAsync()
+        {
+            return await _context.Produto.CountAsync(p => p.Ativo);
         }
     }
 }

@@ -3,42 +3,48 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Text.Json.Serialization;
 
-// Define o namespace onde a classe está localizada
 namespace Albertus.Domain.Models
 {
-    // Classe que representa o modelo de domínio "Usuario"
     public class Usuario
     {
-        // Construtor padrão sem parâmetros (necessário para algumas operações do Entity Framework - útil para serialização e frameworks)
         public Usuario() { }
 
-        public Usuario(Guid id, string nome, string email, string senhaHash, PerfilUsuario perfil, bool senhaProvisoria = false)
+        public Usuario(Guid id, string nome, string email, string senhaHash, PerfilUsuario perfil, bool senhaProvisoria, bool dadosConfirmados, int tentativasLogin, DateTime? bloqueadoAte, bool verificar)
         {
             Id = id;
-            this.nome = nome;
-            this.email = email;
-            this.senhaHash = senhaHash;
-            this.perfil = perfil;
-            this.ativo = true;
-            this.senhaProvisoria = senhaProvisoria;
+            Nome = nome;
+            Email = email;
+            SenhaHash = senhaHash;
+            Perfil = perfil;
+            SenhaProvisoria = senhaProvisoria;
+            DadosConfirmados = dadosConfirmados;
+            TentativasLogin = tentativasLogin;
+            BloqueadoAte = bloqueadoAte;
+            Verificar = verificar;
         }
 
         public Guid Id { get; set; }
-        public string nome { get; set; }
-        public string email { get; set; }
-        public string senhaHash { get; set; }
+        public string Nome { get; set; }
+        public string Email { get; set; }
+        public string SenhaHash { get; set; }
 
-        // Enum com os perfis permitidos (Admin, Colaborador, etc.)
-        public PerfilUsuario perfil { get; set; }
-        public bool ativo { get; set; } = true;
-        public bool senhaProvisoria { get; set; } = true;
+        public PerfilUsuario Perfil { get; set; }
+
+        public bool SenhaProvisoria { get; set; }
+        public bool DadosConfirmados { get; set; }
+        public bool Ativo { get; set; } = true;
+
+        public int TentativasLogin { get; set; } = 0;
+        public DateTime? BloqueadoAte { get; set; } = null;
+        public bool Verificar { get; set; } = false;
     }
 
-    // Enum para tipos de perfil
     public enum PerfilUsuario
     {
-        Admin = 1,
-        Colaborador = 2
+        AdminMaster = 1,
+        Admin = 2,
+        Colaborador = 3
     }
 }

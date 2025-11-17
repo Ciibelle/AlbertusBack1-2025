@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\PI_NEW\\Albertus\\Albertus.Infrastructure\\Albertus.Infrastructure.csproj": {}
+    "C:\\Users\\cibel\\OneDrive\\Documentos\\Albertus1211\\Albertus\\Albertus.Infrastructure\\Albertus.Infrastructure.csproj": {}
   },
   "projects": {
-    "C:\\PI_NEW\\Albertus\\Albertus.Domain\\Albertus.Domain.csproj": {
+    "C:\\Users\\cibel\\OneDrive\\Documentos\\Albertus1211\\Albertus\\Albertus.Domain\\Albertus.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\PI_NEW\\Albertus\\Albertus.Domain\\Albertus.Domain.csproj",
+        "projectUniqueName": "C:\\Users\\cibel\\OneDrive\\Documentos\\Albertus1211\\Albertus\\Albertus.Domain\\Albertus.Domain.csproj",
         "projectName": "Albertus.Domain",
-        "projectPath": "C:\\PI_NEW\\Albertus\\Albertus.Domain\\Albertus.Domain.csproj",
-        "packagesPath": "C:\\Users\\Ana Carolina\\.nuget\\packages\\",
-        "outputPath": "C:\\PI_NEW\\Albertus\\Albertus.Domain\\obj\\",
+        "projectPath": "C:\\Users\\cibel\\OneDrive\\Documentos\\Albertus1211\\Albertus\\Albertus.Domain\\Albertus.Domain.csproj",
+        "packagesPath": "C:\\Users\\cibel\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\cibel\\OneDrive\\Documentos\\Albertus1211\\Albertus\\Albertus.Domain\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Ana Carolina\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\cibel\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -45,12 +45,16 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "9.0.200"
+        "SdkAnalysisLevel": "9.0.300"
       },
       "frameworks": {
         "net9.0": {
           "targetAlias": "net9.0",
           "dependencies": {
+            "Azure.AI.ContentSafety": {
+              "target": "Package",
+              "version": "[1.0.0, )"
+            },
             "BCrypt.Net-Next": {
               "target": "Package",
               "version": "[4.0.3, )"
@@ -78,6 +82,10 @@
               "suppressParent": "All",
               "target": "Package",
               "version": "[9.0.0, )"
+            },
+            "Newtonsoft.Json": {
+              "target": "Package",
+              "version": "[13.0.4, )"
             }
           },
           "imports": [
@@ -96,24 +104,24 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.203/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.306/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\PI_NEW\\Albertus\\Albertus.Infrastructure\\Albertus.Infrastructure.csproj": {
+    "C:\\Users\\cibel\\OneDrive\\Documentos\\Albertus1211\\Albertus\\Albertus.Infrastructure\\Albertus.Infrastructure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\PI_NEW\\Albertus\\Albertus.Infrastructure\\Albertus.Infrastructure.csproj",
+        "projectUniqueName": "C:\\Users\\cibel\\OneDrive\\Documentos\\Albertus1211\\Albertus\\Albertus.Infrastructure\\Albertus.Infrastructure.csproj",
         "projectName": "Albertus.Infrastructure",
-        "projectPath": "C:\\PI_NEW\\Albertus\\Albertus.Infrastructure\\Albertus.Infrastructure.csproj",
-        "packagesPath": "C:\\Users\\Ana Carolina\\.nuget\\packages\\",
-        "outputPath": "C:\\PI_NEW\\Albertus\\Albertus.Infrastructure\\obj\\",
+        "projectPath": "C:\\Users\\cibel\\OneDrive\\Documentos\\Albertus1211\\Albertus\\Albertus.Infrastructure\\Albertus.Infrastructure.csproj",
+        "packagesPath": "C:\\Users\\cibel\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\cibel\\OneDrive\\Documentos\\Albertus1211\\Albertus\\Albertus.Infrastructure\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Ana Carolina\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\cibel\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -129,8 +137,8 @@
           "net9.0": {
             "targetAlias": "net9.0",
             "projectReferences": {
-              "C:\\PI_NEW\\Albertus\\Albertus.Domain\\Albertus.Domain.csproj": {
-                "projectPath": "C:\\PI_NEW\\Albertus\\Albertus.Domain\\Albertus.Domain.csproj"
+              "C:\\Users\\cibel\\OneDrive\\Documentos\\Albertus1211\\Albertus\\Albertus.Domain\\Albertus.Domain.csproj": {
+                "projectPath": "C:\\Users\\cibel\\OneDrive\\Documentos\\Albertus1211\\Albertus\\Albertus.Domain\\Albertus.Domain.csproj"
               }
             }
           }
@@ -145,12 +153,20 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "9.0.200"
+        "SdkAnalysisLevel": "9.0.300"
       },
       "frameworks": {
         "net9.0": {
           "targetAlias": "net9.0",
           "dependencies": {
+            "Azure.AI.ContentSafety": {
+              "target": "Package",
+              "version": "[1.0.0, )"
+            },
+            "Azure.Core": {
+              "target": "Package",
+              "version": "[1.50.0, )"
+            },
             "Azure.Storage.Blobs": {
               "target": "Package",
               "version": "[12.25.0, )"
@@ -178,6 +194,10 @@
               "suppressParent": "All",
               "target": "Package",
               "version": "[9.0.0, )"
+            },
+            "Newtonsoft.Json": {
+              "target": "Package",
+              "version": "[13.0.4, )"
             }
           },
           "imports": [
@@ -196,7 +216,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.203/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.306/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

@@ -21,14 +21,7 @@ namespace Albertus.Domain.DTOs
         [RegularExpression(@"^[A-Za-zÀ-ÿ0-9\s]+$", ErrorMessage = "Descrição deve conter apenas letras e espaços.")]
         public string? Descricao { get; set; }
 
-        [MinLength(3)]
-        //[RegularExpression(@"^[A-Za-zÀ-ÿ0-9\s]+$", ErrorMessage = "Use apenas letras, números e espaços.")]
-        [RegularExpression(@"^[A-Za-zÀ-ÿ0-9\s]+$", ErrorMessage = "Categoria deve conter apenas letras e espaços.")]
-        public string? Categoria { get; set; }
-
-        [MinLength(3)]
-        //[RegularExpression(@"^[A-Za-zÀ-ÿ0-9\s]+$", ErrorMessage = "Use apenas letras, números e espaços.")]
-        [RegularExpression(@"^[A-Za-zÀ-ÿ0-9\s]+$", ErrorMessage = "Marca deve conter apenas letras e espaços.")]
+        public int? CategoriaId { get; set; }
         public string? Marca { get; set; }
 
         [Required(ErrorMessage = "Campo obrigatório.")]
@@ -45,7 +38,7 @@ namespace Albertus.Domain.DTOs
         public IFormFile? Imagem { get; set; }
 
         [Required]
-        [Range(1, 9999)]
+        [Range(0, 9999)]
         public int Estoque { get; set; }
     }
 }

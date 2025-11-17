@@ -10,13 +10,14 @@ namespace Albertus.Domain.Interfaces
 {
     public interface IFornecedorService
     {
-        Task CadastrarAsync(FornecedorRegisterDTO dto);
+        Task CadastrarAsync(FornecedorRegisterDTO dto, List<int>? marcasSelecionadas = null);
         Task<IEnumerable<FornecedorTableDTO>> ListarPaginadoAsync(int pagina, int quantidade);
         Task<IEnumerable<FornecedorTableDTO>> ListarDesativadosAsync(int pagina, int quantidade);
+        Task<FornecedorDetailsDTO> ObterDetalhesAsync(int id);
+        Task<bool> AtualizarAsync(int id, FornecedorRegisterDTO dto, List<int>? marcasSelecionadas = null);
         Task<Fornecedor> ObterPorIdAsync(int id);
         Task AtivarOuDesativarAsync(int id);
-        Task<bool> AtualizarAsync(int id, FornecedorRegisterDTO dto);
         Task<IEnumerable<FornecedorTableDTO>> ListarTodosAsync();
-        Task<IEnumerable<FornecedorTableDTO>> VerificarSemelhantesAsync(string empresa, string representante, string telefone);
+        Task<IEnumerable<FornecedorTableDTO>> VerificarSemelhantesAsync(string empresa, string representante, string telefone, string cnpj);
     }
 }

@@ -18,6 +18,9 @@ namespace Albertus.Domain.DTOs
         [RegularExpression(@"^(\d{11}|\d{3}\.\d{3}\.\d{3}-\d{2})$", ErrorMessage = "CPF inválido")]
         public string? CPF { get; set; }
 
+        [RegularExpression(@"^(\d{14}|\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2})$", ErrorMessage = "CNPJ inválido")]
+        public string? CNPJ { get; set; }
+
         [Required]
         [RegularExpression(@"^\d{10,11}$", ErrorMessage = "Telefone inválido")]
         public string Telefone { get; set; }

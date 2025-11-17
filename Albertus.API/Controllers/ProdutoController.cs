@@ -1,6 +1,8 @@
 ﻿using Albertus.Domain.DTOs;
 using Albertus.Domain.Interfaces;
 using Albertus.Domain.Models;
+using Albertus.Domain.Services;
+using Albertus.Infrastructure.Repositories;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -87,13 +89,20 @@ namespace Albertus.API.Controllers
 
         // GET: api/produto/{id}
         [HttpGet("{id:int}")]
-        public async Task<ActionResult<Produto>> ObterPorId(int id)
+        public async Task<ActionResult<ProdutoDetailsDTO>> ObterPorId(int id)
         {
-            var produto = await _service.ObterPorIdAsync(id);
+            var produto = await _service.ObterDetalhadoPorIdAsync(id);
             if (produto == null)
                 return NotFound(new { mensagem = "Produto não encontrado." });
 
             return Ok(produto);
+        }
+
+        [HttpGet("total-ativos")]
+        public async Task<IActionResult> ObterTotalProdutosAtivos()
+        {
+            var total = await _service.ObterTotalAtivosAsync();
+            return Ok(total);
         }
 
         // PUT: api/produto/{id}

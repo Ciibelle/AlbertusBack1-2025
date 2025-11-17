@@ -12,6 +12,7 @@ namespace Albertus.Domain.DTOs
         public string Empresa { get; set; }
         public string Representante { get; set; }
         public string Telefone { get; set; }
+        public string CNPJ { get; set; }
         public bool Ativo { get; set; }
     }
 }

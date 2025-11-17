@@ -13,6 +13,7 @@ namespace Albertus.Domain.DTOs
         public decimal PrecoVenda { get; set; }
         public int Estoque { get; set; }
         public string NomeFornecedor { get; set; } // Nome da empresa
+        public string? NomeCategoria { get; set; } // Nome da categoria
         public string? Imagem { get; set; }
         public bool Ativo { get; set; }
     }
